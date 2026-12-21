@@ -24,7 +24,7 @@
 | UI フレームワーク | Svelte 5 |
 | ビルドツール | Vite 8 |
 | スタイリング | Tailwind CSS 4 |
-| 言語 | TypeScript 6 |
+| 言語 | TypeScript 7 |
 | バックエンド | Firebase 12 |
 
 ## セットアップ
@@ -53,12 +53,9 @@ npm run build
 npm run check
 ```
 
-### TypeScript 7 への移行条件
+### TypeScript 7 での型チェック
 
-TypeScript は 6 系（`~6.0.3`）に据え置き。以下が TS 7 に対応したら上げる。
-
-- `svelte-check`（4.7.9、2026-12-01 時点）: peerDependencies が `typescript: ^5.0.0 || ^6.0.0` で TS 7 を含まない。また内部で `require('typescript')` により TS の JS API（Language Service）を直接使っているが、TS 7（`typescript@7`）のパッケージは `main` が `lib/version.cjs` のみで従来の JS API を提供しない
-- `svelte2tsx`（svelte-check の依存、0.7.64）: peerDependencies が `typescript: ^4.9.4 || ^5.0.0 || ^6.0.0 || ^7.1.0-0` で、7.1 からの対応。7.0 系は含まない
+TypeScript は 7 系（ネイティブ版の tsc）を使う。`svelte-check`（4.8.0 から）は TypeScript 7.1 以降を試験的に扱い、Svelte ファイルは `tsconfig.app.json` の `contentMappers` に書いた `@sveltejs/ts-content-mapper` を通して型チェックする。この指定を外すと、TypeScript 7 では Svelte ファイルが型チェックされない。
 
 ## ビルド成果物のプレビュー
 
